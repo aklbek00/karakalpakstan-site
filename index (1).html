@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Большой интерактивный путеводитель по Каракалпакстану: история, природа, культура, города и достопримечательности.">
+<title>Каракалпакстан — земля легенд и бескрайних горизонтов</title>
+<style>
+:root{--bg:#071d20;--panel:#102d30;--panel2:#153a3c;--text:#eff8f3;--muted:#b6cbc3;--gold:#e8b75b;--mint:#8bd6bd;--line:#285052}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Arial,sans-serif}a{color:inherit}button{cursor:pointer}
+nav{position:sticky;top:0;z-index:20;background:#061719ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:12px max(5vw,18px);gap:18px}
+.logo{font-weight:900;letter-spacing:2px;color:var(--gold)}.links{display:flex;gap:17px;flex-wrap:wrap}.links a{text-decoration:none;color:var(--muted);font-size:14px}.links a:hover{color:var(--gold)}
+.hero{min-height:82vh;display:grid;align-items:end;padding:8vw;background:linear-gradient(90deg,#041719e8,#04171975 60%,#04171933),linear-gradient(0deg,#071d20 0%,transparent 50%),url('https://commons.wikimedia.org/wiki/Special:FilePath/Aral%20Sea%20Moynaq%20Karakalpakstan%20Uzbekistan%20September%202025%20Ph%20Khusen%20Rustamov-%2001.jpg?width=1800') center/cover}
+.hero-inner{max-width:850px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-size:13px;font-weight:bold}h1{font-size:clamp(42px,8vw,92px);line-height:.98;margin:18px 0}h2{font-size:clamp(30px,4vw,48px);line-height:1.1;margin:0 0 18px}h3{color:var(--gold);margin-top:0}.hero p{font-size:clamp(17px,2vw,21px);max-width:680px;color:#e1eee8}.btn{display:inline-block;background:var(--gold);color:#152324;text-decoration:none;padding:13px 22px;border-radius:30px;font-weight:bold;margin:12px 10px 0 0;border:0}.btn.alt{background:transparent;border:1px solid var(--gold);color:var(--text)}
+section{padding:78px max(6vw,20px);max-width:1400px;margin:auto}.intro{font-size:19px;color:var(--muted);max-width:900px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.card img{width:100%;height:230px;object-fit:cover;display:block}.card .body{padding:22px}.card p{color:var(--muted);margin-bottom:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.photo{width:100%;height:430px;object-fit:cover;border-radius:22px;border:1px solid var(--line)}.tag{display:inline-block;color:var(--gold);border:1px solid #806c42;border-radius:30px;padding:5px 12px;font-size:12px;margin:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}.stat{padding:22px;background:var(--panel2);border-radius:15px;text-align:center}.stat b{display:block;font-size:30px;color:var(--gold)}.stat span{font-size:13px;color:var(--muted)}
+.timeline{border-left:2px solid var(--gold);margin:30px 0 0 10px;padding-left:25px}.event{margin:0 0 26px}.event b{color:var(--gold);font-size:19px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+.quote{background:linear-gradient(120deg,#173f3e,#10292c);padding:38px;border-radius:22px;font-size:23px;color:#f4dfb3}
+.quiz{background:var(--panel);padding:28px;border-radius:18px;border:1px solid var(--line);max-width:800px}.quiz button{display:block;width:100%;text-align:left;padding:12px 15px;margin:9px 0;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px}.quiz button:hover{border-color:var(--gold)}
+footer{padding:45px 6vw;background:#041416;color:var(--muted);text-align:center;border-top:1px solid var(--line)}.small{font-size:13px;color:var(--muted)}.search{padding:12px 16px;border-radius:30px;border:1px solid var(--line);background:var(--panel);color:white;width:min(100%,420px)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.links{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{min-height:75vh}.gallery img{height:150px}section{padding-top:55px;padding-bottom:55px}}
+</style>
+</head>
+<body>
+<nav><div class="logo">QARAQALPAQSTAN</div><div class="links">
+<a href="#about">О регионе</a><a href="#history">История</a><a href="#places">Места</a><a href="#culture">Культура</a><a href="#nature">Природа</a><a href="#gallery">Фото</a><a href="#quiz">Викторина</a>
+</div></nav>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">Республика Узбекистан · Центральная Азия</div><h1>КАРАКАЛПАКСТАН</h1><p>Земля древних крепостей, великой реки Амударьи, бескрайнего плато Устюрт и удивительной культуры народа, который бережно хранит своё наследие.</p><a class="btn" href="#about">Начать путешествие ↓</a><a class="btn alt" href="#gallery">Смотреть фотографии</a></div></header>
+
+<section id="about"><div class="eyebrow">01 · Знакомство</div><h2>Край с характером и историей</h2><p class="intro">Каракалпакстан — автономная республика в составе Республики Узбекистан. Его столица — Нукус. Это обширный регион на северо-западе страны, где встречаются пустынные пространства, дельта Амударьи, следы древних цивилизаций и современные города.</p>
+<div class="stats"><div class="stat"><b>Нукус</b><span>Столица республики</span></div><div class="stat"><b>Амударья</b><span>Главная река региона</span></div><div class="stat"><b>Устюрт</b><span>Знаменитое плато</span></div><div class="stat"><b>Арал</b><span>Море с большой историей</span></div></div>
+<div class="split" style="margin-top:45px"><div><h3>География и пространство</h3><p>Регион расположен в нижнем течении Амударьи. Значительную часть территории занимают пустыни и плато. Природные условия здесь суровые: жаркое лето, малое количество осадков и большие расстояния между населёнными пунктами. Но именно эти пейзажи создают неповторимый облик края.</p><p>Важную роль играют орошаемые земли и водные ресурсы Амударьи. Вокруг реки исторически развивались земледелие, поселения и торговые пути.</p><span class="tag">Амударья</span><span class="tag">Кызылкум</span><span class="tag">Устюрт</span></div><img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ustyurt%20plateau%20Uzbekistan.jpg?width=1200" alt="Пейзаж плато Устюрт" onerror="this.src='https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85'"></div></section>
+
+<section id="history"><div class="eyebrow">02 · Века и цивилизации</div><h2>История, написанная временем</h2><p class="intro">Территория современного Каракалпакстана была частью древнего Хорезма — одного из исторических культурных центров Центральной Азии. Здесь сохранились археологические памятники, крепости и некрополи.</p>
+<div class="timeline">
+<div class="event"><b>Древний Хорезм</b><p>Оазисы нижней Амударьи были важной областью земледелия, ремёсел и торговли. Древние поселения связывали регион с другими центрами Центральной Азии.</p></div>
+<div class="event"><b>Крепости пустыни</b><p>Аяз-Кала, Топрак-Кала и другие памятники напоминают о развитой системе укреплённых поселений и обороны древнего Хорезма.</p></div>
+<div class="event"><b>Средневековье</b><p>Регион переживал периоды расцвета и перемен, сохраняя значение речных путей, ремесла и культурного обмена.</p></div>
+<div class="event"><b>XX век</b><p>В 1920-х годах формировались современные административные структуры региона. В 1936 году Каракалпакская АССР вошла в состав Узбекской ССР.</p></div>
+<div class="event"><b>Современность</b><p>Сегодня Каракалпакстан развивается как часть Узбекистана, уделяя внимание образованию, культуре, туризму и экологическим вопросам Приаралья.</p></div></div></section>
+
+<section id="places"><div class="eyebrow">03 · Что посмотреть</div><h2>Места, которые стоит узнать</h2><div class="grid">
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mizdakhan%20necropolis%20Karakalpakstan.jpg?width=900" alt="Некрополь Миздахкан" onerror="this.src='https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=900&q=80'"><div class="body"><h3>Миздахкан</h3><p>Большой историко-археологический комплекс неподалёку от Ходжейли. Здесь находятся древние захоронения, мавзолеи и памятники разных эпох. Место окружено легендами и преданиями.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ayaz-Kala%20fortress%20Uzbekistan.jpg?width=900" alt="Крепость Аяз-Кала" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=900&q=80'"><div class="body"><h3>Аяз-Кала</h3><p>Комплекс древних крепостей на краю пустынного ландшафта. Мощные стены из глины рассказывают о жизни и обороне древнего Хорезма.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Savitsky%20Museum%20Nukus.jpg?width=900" alt="Музей Савицкого в Нукусе" onerror="this.src='https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=900&q=80'"><div class="body"><h3>Музей Савицкого</h3><p>Государственный музей искусств имени И. В. Савицкого в Нукусе известен коллекцией русского авангарда и произведений искусства Каракалпакстана.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moynaq%20ship%20cemetery%20Aral%20Sea.jpg?width=900" alt="Корабли в Муйнаке" onerror="this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'"><div class="body"><h3>Муйнак</h3><p>Город, который когда-то был портом Аральского моря. Кладбище кораблей стало символом экологической трагедии и важным местом памяти.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chilpyk%20Dakhma%20Karakalpakstan.jpg?width=900" alt="Чилпык" onerror="this.src='https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80'"><div class="body"><h3>Чилпык</h3><p>Древнее сооружение на берегу Амударьи, часто связываемое с зороастрийскими погребальными традициями. Его силуэт виден издалека.</p></div></article>
+<article class="card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nukus%20Uzbekistan%20city.jpg?width=900" alt="Город Нукус" onerror="this.src='https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80'"><div class="body"><h3>Нукус</h3><p>Столица Каракалпакстана — административный, образовательный и культурный центр. Здесь можно познакомиться с музеями, театрами и современной городской жизнью.</p></div></article>
+</div></section>
+
+<section id="nature"><div class="eyebrow">04 · Природа и экология</div><h2>Аральское море: память и надежда</h2><div class="split"><img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Aral%20Sea%20Moynaq%20Karakalpakstan%20Uzbekistan%20September%202025%20Ph%20Khusen%20Rustamov-%2020.jpg?width=1200" alt="Корабли на бывшем дне Аральского моря"><div><p>Аральское море было одним из крупнейших внутренних водоёмов мира. Во второй половине XX века его площадь резко сократилась из-за масштабного отвода воды рек Амударьи и Сырдарьи на орошение.</p><p>Последствия затронули природу, климат, здоровье и экономику Приаралья. На бывшем морском дне сформировалась пустыня Аралкум, а Муйнак оказался далеко от прежней береговой линии.</p><p>Сегодня ведутся работы по восстановлению отдельных экосистем, посадке саксаула на высохшем дне и поддержке местных сообществ. История Арала напоминает о ценности воды и ответственном отношении к природе.</p><span class="tag">Экология</span><span class="tag">Приаралье</span><span class="tag">Аралкум</span></div></div>
+<div class="quote" style="margin-top:35px">«Беречь воду — значит беречь жизнь, историю и будущее всего региона».</div></section>
+
+<section id="culture"><div class="eyebrow">05 · Люди и традиции</div><h2>Культура, которая живёт</h2><div class="grid">
+<div class="card"><div class="body"><h3>Язык</h3><p>Каракалпакский язык относится к тюркской языковой семье. Он является важной частью культурной идентичности народа. В регионе также широко используется узбекский язык.</p></div></div>
+<div class="card"><div class="body"><h3>Музыка и жырау</h3><p>Традиции устного исполнения, народные песни и эпические сказания занимают особое место в культурной жизни. Музыкальные инструменты сопровождают праздники и семейные торжества.</p></div></div>
+<div class="card"><div class="body"><h3>Ремёсла</h3><p>Вышивка, ковроткачество, изготовление ювелирных украшений и декоративное искусство передают орнаменты и эстетические представления поколений.</p></div></div>
+<div class="card"><div class="body"><h3>Национальная одежда</h3><p>Традиционные костюмы отличаются выразительными узорами, тканями и украшениями. Женские головные уборы и вышивка особенно узнаваемы.</p></div></div>
+<div class="card"><div class="body"><h3>Праздники</h3><p>Семейные торжества, народные гуляния и Навруз объединяют людей, сохраняют гостеприимство и уважение к старшим.</p></div></div>
+<div class="card"><div class="body"><h3>Литература</h3><p>Бердах (Бердақ) — один из известных каракалпакских поэтов. Его творчество занимает важное место в литературном наследии народа.</p></div></div>
+</div></section>
+
+<section id="food"><div class="eyebrow">06 · Вкус региона</div><h2>Национальная кухня</h2><p class="intro">Кухня Каракалпакстана сформировалась под влиянием кочевых и земледельческих традиций. В ней используются мясо, тесто, молочные продукты, рис и сезонные ингредиенты.</p><div class="grid">
+<div class="card"><div class="body"><h3>Бешбармак</h3><p>Сытное блюдо из мяса и теста, которое часто подают на больших семейных встречах и праздниках.</p></div></div>
+<div class="card"><div class="body"><h3>Гумма</h3><p>Жареные пирожки с начинкой. Варианты начинки и способы приготовления могут различаться в семьях и районах.</p></div></div>
+<div class="card"><div class="body"><h3>Жуери гуртик</h3><p>Традиционное блюдо из теста на основе кукурузной муки, характерное для местной кухни.</p></div></div>
+</div></section>
+
+<section id="gallery"><div class="eyebrow">07 · Фотогалерея</div><h2>Каракалпакстан в фотографиях</h2><p class="intro">Фотографии открываются с Wikimedia Commons. Если какое-либо изображение не загрузилось, попробуй обновить страницу при подключённом интернете.</p>
+<div class="gallery">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aral%20Sea%20Moynaq%20Karakalpakstan%20Uzbekistan%20September%202025%20Ph%20Khusen%20Rustamov-%2001.jpg?width=700" alt="Аральское море, Муйнак">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aral%20Sea%20Moynaq%20Karakalpakstan%20Uzbekistan%20September%202025%20Ph%20Khusen%20Rustamov-%2022.jpg?width=700" alt="Корабли Муйнака">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aral%20Sea%20Moynaq%20Karakalpakstan%20Uzbekistan%20September%202025%20Ph%20Khusen%20Rustamov-%2008.jpg?width=700" alt="Пейзаж Приаралья">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aral%20Sea%20Moynaq%20Karakalpakstan%20Uzbekistan%20September%202025%20Ph%20Khusen%20Rustamov-%2020.jpg?width=700" alt="Бывшее дно Арала">
+</div><p class="small">Фото кораблей и ландшафтов Муйнака: Khusen Rustamov / Wikimedia Commons, лицензия CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/Category:Mo%27ynoq" target="_blank">Открыть категорию фотографий Муйнака</a>.</p></section>
+
+<section id="facts"><div class="eyebrow">08 · Интересные сведения</div><h2>Знаете ли вы?</h2><div class="grid">
+<div class="card"><div class="body"><h3>Музей мирового уровня</h3><p>Музей Савицкого в Нукусе получил международную известность благодаря своей коллекции искусства XX века.</p></div></div>
+<div class="card"><div class="body"><h3>Древние стены</h3><p>Крепости древнего Хорезма строились из сырцового кирпича и глины — материалов, хорошо подходивших к местным условиям.</p></div></div>
+<div class="card"><div class="body"><h3>Плато Устюрт</h3><p>Устюрт известен обрывистыми уступами, широкими равнинами и необычными пустынными пейзажами.</p></div></div>
+</div></section>
+
+<section id="quiz"><div class="eyebrow">09 · Проверь себя</div><h2>Мини-викторина</h2><div class="quiz"><h3 id="q">Как называется столица Каракалпакстана?</h3><div id="answers"></div><p id="result" aria-live="polite"></p><button class="btn" onclick="nextQuestion()">Следующий вопрос →</button></div></section>
+<footer><div class="logo">QARAQALPAQSTAN</div><p>Большой познавательный сайт о природе, истории и культуре Каракалпакстана.</p><p class="small">Учебно-познавательный проект. Информация изложена в обзорной форме; отдельные исторические и географические сведения могут требовать дополнительной проверки.</p><p>© 2026 · Сделано с уважением к Каракалпакстану</p></footer>
+<script>
+const questions=[
+{q:"Как называется столица Каракалпакстана?",a:["Нукус","Муйнак","Ходжейли"],c:0},
+{q:"Какая река имеет большое значение для региона?",a:["Амударья","Зарафшан","Чирчик"],c:0},
+{q:"Какой город известен кладбищем кораблей?",a:["Турткуль","Муйнак","Беруни"],c:1},
+{q:"Как называется знаменитый музей в Нукусе?",a:["Музей Савицкого","Лувр","Эрмитаж"],c:0},
+{q:"Какое древнее государство связано с историей региона?",a:["Древний Хорезм","Древний Рим","Карфаген"],c:0}
+];let qi=0,score=0,answered=false;
+function render(){let x=questions[qi];document.getElementById('q').textContent=(qi+1)+". "+x.q;document.getElementById('result').textContent="Счёт: "+score+" из "+questions.length;let box=document.getElementById('answers');box.innerHTML="";x.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>{if(answered)return;answered=true;if(i===x.c){score++;document.getElementById('result').textContent="Верно! Молодец. Счёт: "+score;}else{document.getElementById('result').textContent="Почти! Правильный ответ: "+x.a[x.c];} [...box.children].forEach(z=>z.disabled=true)};box.appendChild(b)});answered=false}
+function nextQuestion(){qi++;if(qi>=questions.length){document.getElementById('q').textContent="Викторина завершена!";document.getElementById('answers').innerHTML="";document.getElementById('result').textContent="Твой результат: "+score+" из "+questions.length+". Спасибо за игру!";qi=-1;score=0;return}render()}render();
+</script>
+</body></html>
