@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Большой интерактивный портал о Республике Каракалпакстан: история, природа, культура, города и наследие.">
+<title>KARAKALPAKSTAN — земля истории и традиций</title>
+<style>
+:root{--bg:#071923;--panel:#102b38;--panel2:#153744;--text:#f4fbfc;--muted:#afc3c9;--accent:#16d6b2;--accent2:#f0bd65;--line:#ffffff1b;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .25s,color .25s}
+body.light{--bg:#eef6f4;--panel:#fff;--panel2:#e0efeb;--text:#102c35;--muted:#526d73;--line:#15374420;--shadow:0 18px 50px #173b3817}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:fixed;z-index:50;inset:0 0 auto;background:#061923eF;border-bottom:1px solid #ffffff1c;backdrop-filter:blur(16px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;letter-spacing:2px;color:#16d6b2;font-size:20px;white-space:nowrap}
+.brand span{color:white}
+.links{display:flex;align-items:center;gap:20px}
+.links a{font-size:13px;color:#d8e8e9;transition:.2s}
+.links a:hover{color:var(--accent)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.icon-btn,.menu-btn{border:1px solid #ffffff30;background:#ffffff0c;color:white;border-radius:10px;padding:9px 12px}
+.menu-btn{display:none}
+.hero{min-height:720px;padding:160px 0 100px;display:flex;align-items:center;background:linear-gradient(90deg,#03151df2 0%,#03151db8 54%,#03151d42 100%),url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=85') center/cover}
+.eyebrow{font-size:12px;letter-spacing:4px;font-weight:800;color:var(--accent);text-transform:uppercase}
+.hero h1{font-size:clamp(48px,8vw,100px);line-height:.99;letter-spacing:-3px;margin:22px 0;max-width:850px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:650px;color:#d6e5e8;font-size:18px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:10px;border:1px solid transparent;background:var(--accent);color:#06221f;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn.ghost{background:transparent;border-color:#ffffff65;color:white}
+section{padding:92px 0}
+.section-head{max-width:760px;margin-bottom:38px}
+.section-head h2{font-size:clamp(30px,4vw,45px);line-height:1.15;margin:12px 0}
+.section-head p{color:var(--muted)}
+.rule{width:68px;height:4px;background:var(--accent);border-radius:9px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:#16d6b277}
+.card .emoji{font-size:34px;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.stat{padding:23px;background:linear-gradient(145deg,#07534f,#123744);border-radius:15px;text-align:center}
+.stat strong{display:block;color:#55f0d0;font-size:25px;margin-bottom:4px}
+.stat span{font-size:13px;color:#e2f4f0}
+.soft{background:var(--panel)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+.photo{width:100%;height:370px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
+.copy p{color:var(--muted);margin:12px 0}
+.timeline{border-left:2px solid var(--accent);margin-left:9px;padding-left:27px}
+.event{position:relative;padding:0 0 27px}
+.event:before{content:"";position:absolute;left:-34px;top:8px;width:12px;height:12px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px #16d6b222}
+.event h3{color:var(--accent);margin-bottom:5px}
+.event p{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery figure{position:relative;overflow:hidden;border-radius:16px;min-height:220px;background:var(--panel)}
+.gallery img{width:100%;height:245px;display:block;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.07)}
+.gallery figcaption{position:absolute;inset:auto 0 0;padding:35px 17px 14px;background:linear-gradient(transparent,#000b);font-weight:700}
+.note{padding:25px;border:1px solid #16d6b255;background:#16d6b211;border-radius:15px;color:var(--muted)}
+.note strong{color:var(--accent)}
+.searchbox{width:min(520px,100%);padding:14px 17px;border:1px solid #16d6b2;background:var(--panel);color:var(--text);border-radius:10px;outline:none;margin-bottom:25px}
+.quiz{max-width:720px;background:var(--panel);border:1px solid var(--line);padding:28px;border-radius:18px}
+.quiz-options{display:grid;gap:10px;margin:20px 0}
+.quiz-options button{padding:13px 15px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}
+.quiz-options button:hover{border-color:var(--accent)}
+.quiz-options button.correct{border-color:#20c997;background:#20c99722}
+.quiz-options button.wrong{border-color:#e36d6d;background:#e36d6d22}
+#quizFeedback{min-height:28px;color:var(--accent);font-weight:700}
+.quiz-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{padding:55px 0;background:#031219;color:#a9c0c5;text-align:center}
+footer .brand{display:block;margin-bottom:12px}
+footer p{font-size:14px}
+.backtop{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:48px;height:48px;background:var(--accent);color:#04231f;font-size:22px;box-shadow:var(--shadow);z-index:20}
+.hidden{display:none!important}
+.result-card{display:block}
+@media(max-width:900px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#061923;padding:20px 5%;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu-btn{display:block}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.hero{min-height:650px}.hero h1{letter-spacing:-1px}.grid,.gallery{grid-template-columns:1fr}.gallery img{height:220px}section{padding:70px 0}.photo{height:260px}.nav{height:68px}.links{top:68px}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">KARAKALPAK<span>STAN.</span></a>
+    <nav class="links" id="navLinks">
+      <a href="#about">О регионе</a><a href="#history">История</a><a href="#nature">Природа</a><a href="#culture">Культура</a><a href="#places">Места</a><a href="#gallery">Галерея</a><a href="#quiz">Викторина</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Переключить тему">☼</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="eyebrow">Откройте сердце Приаралья</div>
+    <h1>КАРАКАЛПАК<br><em>СТАН</em></h1>
+    <p>Земля древних крепостей, широких степей, самобытной культуры и сильных традиций. Путешествие по истории и настоящему удивительного края в составе Узбекистана.</p>
+    <div class="actions"><a class="btn" href="#about">Исследовать регион →</a><a class="btn ghost" href="#places">Знаковые места</a></div>
+  </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">01 / Знакомство</div><h2>Край с уникальным характером</h2><div class="rule"></div><p>Республика Каракалпакстан расположена на северо-западе Узбекистана. Её столица — Нукус. Регион известен историческим наследием Хорезма, культурой каракалпакского народа и судьбой Аральского моря.</p></div>
+  <div class="grid">
+   <article class="card"><div class="emoji">📍</div><h3>Столица — Нукус</h3><p>Главный административный, образовательный и культурный центр республики.</p></article>
+   <article class="card"><div class="emoji">🗣️</div><h3>Язык и наследие</h3><p>Каракалпакский язык относится к тюркской языковой семье. Он сохраняет богатую устную и литературную традицию.</p></article>
+   <article class="card"><div class="emoji">🌾</div><h3>Просторы Приаралья</h3><p>Пустыни, плато, долина Амударьи и поселения с многовековой историей формируют облик региона.</p></article>
+  </div>
+  <div class="stats"><div class="stat"><strong>Нукус</strong><span>Столица</span></div><div class="stat"><strong>Амударья</strong><span>Главная река региона</span></div><div class="stat"><strong>Устюрт</strong><span>Знаменитое плато</span></div><div class="stat"><strong>Приаралье</strong><span>Уникальный регион</span></div></div>
+ </div>
+</section>
+
+<section class="soft" id="history">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">02 / Историческая память</div><h2>История сквозь века</h2><div class="rule"></div><p>История Каракалпакстана тесно связана с древним Хорезмом и развитием цивилизаций в низовьях Амударьи.</p></div>
+  <div class="timeline">
+   <div class="event"><h3>Древний Хорезм</h3><p>На этих землях возникали укреплённые поселения, развивались земледелие, ремёсла и торговые связи. Археологические памятники рассказывают о жизни древних обществ.</p></div>
+   <div class="event"><h3>Средневековье</h3><p>Регион оставался частью важных культурных и торговых пространств Центральной Азии. Менялись государства и политические границы, но традиции края продолжали развиваться.</p></div>
+   <div class="event"><h3>1925–1932 годы</h3><p>В 1925 году была образована Каракалпакская автономная область. В 1932 году она получила статус автономной республики.</p></div>
+   <div class="event"><h3>Современный период</h3><p>Сегодня Каракалпакстан является республикой в составе Узбекистана. Сохраняются язык, культурные традиции и исторические памятники.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="nature">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">03 / Земля и природа</div><h2>Пейзажи, которые запоминаются</h2><div class="rule"></div><p>Природа региона разнообразна: от речных долин до пустынных пространств и обрывов плато.</p></div>
+  <div class="split">
+   <img class="photo" src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85" alt="Пустынный пейзаж">
+   <div class="copy"><h3>Пустыня и плато Устюрт</h3><p>Плато Устюрт известно широкими открытыми пространствами, обрывистыми краями и необычными геологическими формами. Его пейзажи особенно выразительны на рассвете и закате.</p><p>Пустынные экосистемы требуют бережного отношения: растения и животные приспособились к жаркому климату и нехватке влаги.</p></div>
+  </div>
+  <div class="split" style="margin-top:48px">
+   <div class="copy"><h3>Амударья — источник жизни</h3><p>Амударья сыграла огромную роль в истории региона. Вода реки поддерживала земледелие и жизнь поселений в низовьях. С рекой связаны развитие древнего Хорезма и история Приаралья.</p><p>Рациональное использование водных ресурсов имеет большое значение для будущего региона.</p></div>
+   <img class="photo" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85" alt="Природный ландшафт">
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="aral">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">04 / Экология</div><h2>Аральское море: история и надежда</h2><div class="rule"></div></div>
+  <div class="split">
+   <img class="photo" src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1000&q=85" alt="Вода и берег">
+   <div class="copy"><h3>Море, изменившее регион</h3><p>Аральское море было одним из крупнейших озёр мира. Во второй половине XX века из-за масштабного отвода вод Амударьи и Сырдарьи на орошение его площадь резко сократилась.</p><p>Последствия затронули рыболовство, климат, здоровье экосистем и жизнь людей. Восстановление природной среды Приаралья, экономическая поддержка жителей и разумное управление водой остаются важнейшими задачами.</p><div class="note"><strong>Важно помнить:</strong> экологическое будущее региона зависит от сотрудничества, научных решений и бережного отношения к воде и земле.</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="culture">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">05 / Народное наследие</div><h2>Культура и традиции</h2><div class="rule"></div><p>Культура каракалпакского народа складывалась веками. В ней соединяются устное творчество, музыка, декоративное искусство, семейные обычаи и гостеприимство.</p></div>
+  <div class="grid">
+   <article class="card"><div class="emoji">🎶</div><h3>Музыка и жырау</h3><p>Исполнители эпических произведений сохраняют память о героях, событиях и нравственных ценностях народа. Музыкальная традиция передаётся из поколения в поколение.</p></article>
+   <article class="card"><div class="emoji">🧵</div><h3>Вышивка и орнамент</h3><p>Узоры и декоративные мотивы украшают одежду, предметы быта и изделия народных мастеров. В орнаментах отражаются эстетика и символика традиционной культуры.</p></article>
+   <article class="card"><div class="emoji">💍</div><h3>Ювелирное искусство</h3><p>Украшения из металла и другие изделия ручной работы являются частью материального наследия региона.</p></article>
+   <article class="card"><div class="emoji">👘</div><h3>Национальная одежда</h3><p>Традиционные костюмы отличаются кроем, тканями, вышивкой и украшениями. Их особенности связаны с местными обычаями и образом жизни.</p></article>
+   <article class="card"><div class="emoji">📚</div><h3>Эпос и литература</h3><p>Народные сказания, поэзия и эпические произведения занимают важное место в культурной памяти каракалпаков.</p></article>
+   <article class="card"><div class="emoji">🤝</div><h3>Гостеприимство</h3><p>Уважение к гостю, забота о близких и поддержка соседей — важные ценности общественной и семейной жизни.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="food">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">06 / Вкус региона</div><h2>Кухня и гостеприимство</h2><div class="rule"></div><p>Кулинарные традиции региона связаны с историей кочевого и оседлого образа жизни, местными продуктами и обычаями застолья.</p></div>
+  <div class="grid">
+   <article class="card"><div class="emoji">🍲</div><h3>Жер-көже и супы</h3><p>Разнообразные горячие блюда и супы занимают важное место в домашней кухне.</p></article>
+   <article class="card"><div class="emoji">🥟</div><h3>Самса и выпечка</h3><p>Выпечка с мясными, овощными и другими начинками популярна во многих семьях Центральной Азии.</p></article>
+   <article class="card"><div class="emoji">🍚</div><h3>Плов</h3><p>Плов — одно из известных праздничных и семейных блюд региона, которое готовят по разным рецептам.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="places">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">07 / Путешествие</div><h2>Места, которые стоит узнать</h2><div class="rule"></div><p>Исторические памятники и города помогают лучше понять прошлое и настоящее Каракалпакстана.</p></div>
+  <div class="grid">
+   <article class="card"><div class="emoji">🏙️</div><h3>Нукус</h3><p>Столица республики и отправная точка для знакомства с музеями, культурой и современным городом.</p></article>
+   <article class="card"><div class="emoji">🖼️</div><h3>Музей Савицкого</h3><p>Государственный музей искусств имени И. В. Савицкого известен коллекцией изобразительного и декоративно-прикладного искусства.</p></article>
+   <article class="card"><div class="emoji">🏺</div><h3>Миздахкан</h3><p>Археологический комплекс близ Ходжейли с древними памятниками и многослойной историей.</p></article>
+   <article class="card"><div class="emoji">🚢</div><h3>Муйнак</h3><p>Город Приаралья, связанный с историей рыболовства и изменением Аральского моря. Здесь находится известное корабельное кладбище.</p></article>
+   <article class="card"><div class="emoji">🏜️</div><h3>Плато Устюрт</h3><p>Природный регион с необычными ландшафтами, обрывами и широкими горизонтами.</p></article>
+   <article class="card"><div class="emoji">🏰</div><h3>Аяз-кала</h3><p>Комплекс древних хорезмийских крепостей, напоминающий о развитии оборонительной архитектуры региона.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="museum">
+ <div class="wrap">
+  <div class="split">
+   <img class="photo" src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=85" alt="Картины в художественной галерее">
+   <div class="copy"><div class="eyebrow">08 / Искусство</div><h2>Музей Савицкого — сокровищница искусства</h2><div class="rule"></div><p>Государственный музей искусств Республики Каракалпакстан имени И. В. Савицкого в Нукусе получил широкую известность благодаря коллекции русского авангарда, произведений художников региона и предметов народного искусства.</p><p>Музей помогает увидеть, насколько разнообразной может быть история искусства Центральной Азии и XX века.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">09 / Визуальное путешествие</div><h2>Галерея вдохновения</h2><div class="rule"></div><p>Небольшая подборка пейзажей и образов Центральной Азии. Фотографии загружаются из интернета, поэтому для их показа нужно подключение к сети.</p></div>
+  <div class="gallery">
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" alt="Песчаная пустыня"><figcaption>Пустынные просторы</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=80" alt="Закат"><figcaption>Свет заката</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Горный пейзаж"><figcaption>Природные горизонты</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=800&q=80" alt="Музейное пространство"><figcaption>Мир искусства</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Горы"><figcaption>Величие природы</figcaption></figure>
+   <figure><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Путешествие"><figcaption>Дорога открытий</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="facts">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">10 / Знаете ли вы?</div><h2>Интересные факты</h2><div class="rule"></div></div>
+  <div class="grid">
+   <article class="card"><h3>01. Два языка</h3><p>В регионе широко используются каракалпакский и узбекский языки.</p></article>
+   <article class="card"><h3>02. Древние крепости</h3><p>В Каракалпакстане и историческом Хорезме сохранились руины древних укреплённых поселений.</p></article>
+   <article class="card"><h3>03. Искусство Нукуса</h3><p>Музей Савицкого привлекает исследователей и путешественников со всего мира.</p></article>
+   <article class="card"><h3>04. Наследие эпоса</h3><p>Эпические сказания — важная часть устной культуры каракалпакского народа.</p></article>
+   <article class="card"><h3>05. Приаралье</h3><p>История Аральского моря стала одним из самых известных экологических сюжетов современности.</p></article>
+   <article class="card"><h3>06. Устюрт</h3><p>Плато известно необычными обрывами, которые называют чинками.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">11 / Проверь себя</div><h2>Викторина о Каракалпакстане</h2><div class="rule"></div><p>Ответь на вопросы и проверь, сколько интересных фактов ты запомнил.</p></div>
+  <div class="quiz">
+   <div class="quiz-footer"><strong id="quizCount">Вопрос 1 из 6</strong><strong id="quizScore">Баллы: 0</strong></div>
+   <h3 id="question" style="margin-top:18px">Как называется столица Каракалпакстана?</h3>
+   <div class="quiz-options" id="answers"></div>
+   <p id="quizFeedback" aria-live="polite"></p>
+   <div class="quiz-footer"><span id="quizHint" style="color:var(--muted);font-size:13px">Выбери один вариант ответа.</span><button class="btn" id="nextQuestion" disabled>Следующий вопрос →</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="search">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">12 / Навигация</div><h2>Найти раздел на сайте</h2><div class="rule"></div><p>Введи ключевое слово, например: история, музей, Арал, кухня или Нукус.</p></div>
+  <input class="searchbox" id="searchInput" type="search" placeholder="Поиск по разделам..." aria-label="Поиск по разделам">
+  <div class="grid" id="searchResults">
+   <article class="card result-card" data-search="история хорезм крепости прошлое"><h3>История</h3><p>Древний Хорезм и исторические эпохи.</p><a class="btn" href="#history" style="margin-top:15px">Открыть →</a></article>
+   <article class="card result-card" data-search="природа устюрт пустыня амударья"><h3>Природа</h3><p>Пустыни, плато и река Амударья.</p><a class="btn" href="#nature" style="margin-top:15px">Открыть →</a></article>
+   <article class="card result-card" data-search="арал море экология муйнак"><h3>Аральское море</h3><p>Экологическая история Приаралья.</p><a class="btn" href="#aral" style="margin-top:15px">Открыть →</a></article>
+   <article class="card result-card" data-search="культура музыка одежда традиции эпос"><h3>Культура</h3><p>Музыка, традиции и народное искусство.</p><a class="btn" href="#culture" style="margin-top:15px">Открыть →</a></article>
+   <article class="card result-card" data-search="еда кухня плов самса"><h3>Кухня</h3><p>Кулинарные традиции региона.</p><a class="btn" href="#food" style="margin-top:15px">Открыть →</a></article>
+   <article class="card result-card" data-search="нукус музей савицкого миздахкан"><h3>Места</h3><p>Города, музеи и исторические памятники.</p><a class="btn" href="#places" style="margin-top:15px">Открыть →</a></article>
+  </div>
+  <p id="noResults" class="note hidden">По этому запросу ничего не найдено. Попробуй другое слово.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span class="brand">KARAKALPAKSTAN.</span>
+  <p>Открой историю. Почувствуй культуру. Береги наследие.</p>
+  <p style="margin-top:12px">Учебно-познавательный проект · 2026</p>
+  <p style="margin-top:8px;font-size:12px">Материалы сайта предназначены для общего знакомства с регионом. Изображения загружаются с внешних фотосервисов.</p>
+ </div>
+</footer>
+<button class="backtop" id="backTop" aria-label="Наверх">↑</button>
+
+<script>
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{document.body.classList.toggle('light');themeBtn.textContent=document.body.classList.contains('light')?'☾':'☼';});
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const backTop=document.getElementById('backTop');
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',()=>backTop.classList.toggle('hidden',window.scrollY<450));
+
+const questions=[
+ {q:'Как называется столица Каракалпакстана?',a:['Нукус','Муйнак','Хива','Термез'],correct:0,why:'Нукус — столица Республики Каракалпакстан.'},
+ {q:'Какая река имеет большое значение для региона?',a:['Зарафшан','Амударья','Чирчик','Кашкадарья'],correct:1,why:'Амударья исторически поддерживала жизнь и земледелие в низовьях.'},
+ {q:'Как называется известный художественный музей в Нукусе?',a:['Музей Темуридов','Музей Савицкого','Музей истории Самарканда','Музей Афрасиаба'],correct:1,why:'Государственный музей искусств имени И. В. Савицкого находится в Нукусе.'},
+ {q:'С каким экологическим вопросом особенно связан регион?',a:['Исчезновение Аральского моря','Извержения вулканов','Тропические леса','Ледники Альп'],correct:0,why:'Сокращение Аральского моря сильно повлияло на Приаралье.'},
+ {q:'К какой языковой семье относится каракалпакский язык?',a:['Славянской','Романской','Тюркской','Германской'],correct:2,why:'Каракалпакский язык относится к тюркской языковой семье.'},
+ {q:'Как называется известное плато региона?',a:['Устюрт','Памир','Тибет','Декан'],correct:0,why:'Плато Устюрт занимает значительную часть западного Приаралья.'}
+];
+let current=0,score=0,answered=false;
+const questionEl=document.getElementById('question'),answersEl=document.getElementById('answers'),feedback=document.getElementById('quizFeedback'),nextBtn=document.getElementById('nextQuestion');
+function renderQuestion(){
+ const item=questions[current];answered=false;
+ document.getElementById('quizCount').textContent=`Вопрос ${current+1} из ${questions.length}`;
+ document.getElementById('quizScore').textContent=`Баллы: ${score}`;
+ questionEl.textContent=item.q;feedback.textContent='';nextBtn.disabled=true;
+ nextBtn.textContent=current===questions.length-1?'Посмотреть результат':'Следующий вопрос →';
+ answersEl.innerHTML='';
+ item.a.forEach((answer,index)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=answer;
+  b.addEventListener('click',()=>chooseAnswer(index,b));answersEl.appendChild(b);
+ });
+}
+function chooseAnswer(index,button){
+ if(answered)return;answered=true;
+ const item=questions[current],buttons=[...answersEl.children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add('correct');});
+ if(index===item.correct){score++;feedback.textContent='Верно! '+item.why;}
+ else{button.classList.add('wrong');feedback.textContent='Пока неверно. '+item.why;}
+ document.getElementById('quizScore').textContent=`Баллы: ${score}`;
+ nextBtn.disabled=false;
+}
+nextBtn.addEventListener('click',()=>{
+ if(!answered)return;
+ if(current<questions.length-1){current++;renderQuestion();}
+ else{questionEl.textContent=`Твой результат: ${score} из ${questions.length}`;answersEl.innerHTML='';feedback.textContent=score===questions.length?'Отлично! Ты настоящий знаток Каракалпакстана!':'Хорошая работа! Пройди викторину ещё раз, чтобы улучшить результат.';nextBtn.textContent='Пройти ещё раз';nextBtn.disabled=false;nextBtn.onclick=()=>{current=0;score=0;nextBtn.onclick=null;renderQuestion();};}
+});
+renderQuestion();
+
+const searchInput=document.getElementById('searchInput');
+const resultCards=[...document.querySelectorAll('.result-card')];
+const noResults=document.getElementById('noResults');
+searchInput.addEventListener('input',()=>{
+ const term=searchInput.value.trim().toLowerCase();let shown=0;
+ resultCards.forEach(card=>{const match=!term||card.dataset.search.includes(term)||card.textContent.toLowerCase().includes(term);card.classList.toggle('hidden',!match);if(match)shown++;});
+ noResults.classList.toggle('hidden',shown!==0);
+});
+</script>
+</body>
+</html>
